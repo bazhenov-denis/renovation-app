@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<menu-config xmlns="http://jmix.io/schema/flowui/menu">
+
+    <menu id="application" title="msg://com.company.renovationapp/menu.application.title" opened="true">
+        <item view="User.list" title="msg://com.company.renovationapp.view.user/UserListView.title"/>
+        <item view="Ticket.list" title="Все заявки"/>
+        <item view="DispatcherBoardView" title="Распределение заявок"/>
+        <item view="ContractorMyTicketsView" title="Активные заявки"/>
+        <item view="AppNotification.list" title="msg://com.company.renovationapp.view.appnotification/appNotificationListView.title"/>
+    </menu>
+
+</menu-config>

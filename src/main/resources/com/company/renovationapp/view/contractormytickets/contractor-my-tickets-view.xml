@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="Активные заявки">
+    <data>
+        <collection id="ticketsDc" class="com.company.renovationapp.entity.Ticket">
+            <fetchPlan extends="_base"/>
+            <loader id="ticketsDl">
+                <query>
+                    <![CDATA[
+            select e from Ticket e
+            where e.assignee = :me
+              and e.status in :statuses
+            order by e.createdAt desc
+                ]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+
+    <layout spacing="true" padding="true">
+        <h2 text="Активные заявки"/>
+        <dataGrid id="grid" dataContainer="ticketsDc" selectionMode="SINGLE">
+            <columns>
+                <column property="createdAt" width="160px"/>
+                <column property="type" width="160px"/>
+                <column property="status" width="140px"/>
+                <column property="apartment" width="180px"/>
+                <column property="description" flexGrow="1"/>
+                <column property="reporter" width="220px"/>
+            </columns>
+            <actions>
+                <action id="editAction" type="list_edit"/>
+            </actions>
+        </dataGrid>
+    </layout>
+</view>

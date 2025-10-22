@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="Dispatcher board">
+
+    <data>
+        <!-- Контейнер заявок -->
+        <collection id="ticketsDc" class="com.company.renovationapp.entity.Ticket">
+            <fetchPlan extends="_base"/>
+            <loader id="ticketsDl">
+                <query>
+                    <![CDATA[
+                select e from Ticket e
+                where e.status = :status
+                  and (:fromDate is null or e.createdAt >= :fromDate)
+                order by e.createdAt desc
+            ]]>
+                </query>
+            </loader>
+        </collection>
+
+    </data>
+
+    <layout spacing="true" padding="true">
+
+        <hbox id="presetBar" spacing="true">
+            <button id="presetTodayBtn" text="Сегодня"/>
+            <button id="preset7dBtn" text="7 дней"/>
+            <button id="presetAllBtn" text="Все новые"/>
+        </hbox>
+
+        <hbox id="actionsBar" spacing="true">
+            <button id="assignPlumberBtn" text="Назначить сантехнику"/>
+            <button id="assignElectricBtn" text="Назначить электрику"/>
+            <button id="assignCleanerBtn" text="Назначить уборке"/>
+            <button id="refreshBtn" text="Обновить"/>
+        </hbox>
+
+        <!-- В 2.6.2 нет applyImmediately, используй autoApply -->
+        <genericFilter id="filter" dataLoader="ticketsDl" autoApply="true"/>
+
+        <dataGrid id="ticketsGrid"
+                  dataContainer="ticketsDc"
+                  columnReorderingAllowed="true"
+                  selectionMode="SINGLE">
+            <columns>
+                <column property="createdAt" width="160px"/>
+                <column property="type" width="160px"/>
+                <column property="status" width="140px"/>
+                <column property="apartment" width="180px"/>
+                <column property="description" flexGrow="1"/>
+                <column property="reporter" width="220px"/>
+                <column property="assignee" width="220px"/>
+            </columns>
+        </dataGrid>
+
+    </layout>
+</view>

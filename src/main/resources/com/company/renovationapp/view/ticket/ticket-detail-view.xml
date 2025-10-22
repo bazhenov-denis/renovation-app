@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://ticketDetailView.title"
+      focusComponent="form">
+    <data>
+        <!-- Главная сущность -->
+        <instance id="ticketDc" class="com.company.renovationapp.entity.Ticket">
+            <fetchPlan extends="_base"/>
+            <loader id="ticketDl"/>
+        </instance>
+
+        <!-- Вложения -->
+        <collection id="attachmentsDc" class="com.company.renovationapp.entity.TicketAttachment">
+            <fetchPlan extends="_base"/>
+            <loader id="attachmentsDl">
+                <query>
+                    <![CDATA[
+                        select a from TicketAttachment a
+                        where a.ticket = :ticket
+                        order by a.createdAt desc
+                    ]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <actions>
+        <action id="saveAction" type="detail_saveClose"/>
+        <action id="closeAction" type="detail_close"/>
+        <action id="openSelectedAttachments"/>
+        <action id="removeSelectedAttachments"/>
+    </actions>
+
+    <layout>
+        <formLayout id="form" dataContainer="ticketDc">
+            <responsiveSteps>
+                <responsiveStep minWidth="0" columns="1"/>
+                <responsiveStep minWidth="40em" columns="2"/>
+            </responsiveSteps>
+            <select id="typeField" property="type"/>
+            <select id="statusField" property="status" readOnly="true"/>
+            <textField id="descriptionField" property="description"/>
+            <textField id="contactNameField" property="contactName"/>
+            <textField id="contactPhoneField" property="contactPhone"/>
+            <dateTimePicker id="createdAtField" property="createdAt"/>
+            <textField id="apartmentField" property="apartment"/>
+            <entityPicker property="reporter" readOnly="true">
+                <actions>
+                    <action id="entityLookupAction" type="entity_lookup"/>
+                    <action id="entityClearAction" type="entity_clear"/>
+                </actions>
+            </entityPicker>
+            <entityPicker id="assigneeField"
+                          dataContainer="ticketDc"
+                          property="assignee"
+                          readOnly="true">
+                <actions>
+                    <action id="entityLookupAction" type="entity_lookup"/>
+                    <action id="entityClearAction" type="entity_clear"/>
+                </actions>
+            </entityPicker>
+            <fileStorageUploadField id="attachmentsUpload"/>
+            <dataGrid id="attachmentsGrid" dataContainer="attachmentsDc" height="260px">
+                <columns>
+                    <column property="createdAt"/>
+                    <column property="uploadedBy"/>
+                    <column property="file"/> <!-- покажет имя файла -->
+                </columns>
+                <actions>
+                    <action id="openSelected"/>
+                    <action id="removeSelected"/>
+                </actions>
+            </dataGrid>
+            <hbox spacing="true">
+                <button id="openAttachmentBtn"   action="attachmentsGrid.openSelected"   text="Открыть"/>
+                <button id="removeAttachmentBtn" action="attachmentsGrid.removeSelected" text="Удалить"/>
+            </hbox>
+
+<!--            <image id="photoPreview" maxWidth="220px"/>
+            <button id="openPhotoBtn" text="Открыть фото"/>-->
+        </formLayout>
+        <hbox id="statusActions" spacing="true" classNames="mt-m">
+            <button id="toInProgressBtn" text="В работу"/>
+            <button id="toDoneBtn" text="Сделано"/>
+            <button id="toCanceledBtn" text="Отменить"/>
+        </hbox>
+        <hbox id="detailActions" classNames="buttons-panel mt-m">
+            <button id="saveAndCloseBtn" action="saveAction" text="OK"/>
+            <button id="closeBtn"        action="closeAction" text="Cancel"/>
+        </hbox>
+    </layout>
+</view>

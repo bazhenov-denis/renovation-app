@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      xmlns:c="http://jmix.io/schema/flowui/jpql-condition"
+      title="msg://appNotificationListView.title"
+      focusComponent="appNotificationsDataGrid">
+    <data>
+        <collection id="appNotificationsDc" class="com.company.renovationapp.entity.AppNotification">
+            <fetchPlan extends="_base"/>
+            <loader id="appNotificationsDl">
+                <query>
+                    <![CDATA[
+                    select n from AppNotification n
+                    where n.recipient = :recipient
+                      and n.read = false
+                    order by n.createdAt desc
+                ]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <urlQueryParameters>
+            <genericFilter component="genericFilter"/>
+            <pagination component="pagination"/>
+        </urlQueryParameters>
+    </facets>
+    <actions>
+        <action id="selectAction" type="lookup_select"/>
+        <action id="discardAction" type="lookup_discard"/>
+    </actions>
+    <layout>
+        <genericFilter id="genericFilter"
+                       dataLoader="appNotificationsDl">
+            <properties include=".*"/>
+        </genericFilter>
+        <dataGrid id="appNotificationsDataGrid"
+                  width="100%"
+                  minHeight="20em"
+                  selectionMode="SINGLE"
+                  dataContainer="appNotificationsDc"
+                  columnReorderingAllowed="true">
+            <actions>
+                <action id="markRead"/>
+            </actions>
+            <columns resizable="true">
+                <column property="text" flexGrow="1"/>
+                <column property="createdAt" width="200px"/>
+            </columns>
+        </dataGrid>
+        <simplePagination id="pagination" dataLoader="appNotificationsDl"/>
+        <hbox spacing="true">
+            <button id="markReadBtn" action="appNotificationsDataGrid.markRead" text="Отметить прочитанным"/>
+        </hbox>
+        <hbox id="lookupActions" visible="false">
+            <button id="selectButton" action="selectAction"/>
+            <button id="discardButton" action="discardAction"/>
+        </hbox>
+    </layout>
+</view>
