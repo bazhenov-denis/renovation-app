@@ -11,6 +11,7 @@
             </column>
             <column name="TICKET_ID" type="UUID">
                 <constraints nullable="false"/>
+
             </column>
             <column name="FILE_" type="VARCHAR(1024)">
                 <constraints nullable="false"/>
